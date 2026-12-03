@@ -1,0 +1,1 @@
+LDS tiling reuses operands but costs barriers. Register tiling increases reuse but may reduce occupancy. Measure bank conflicts, coalescing and register pressure before tuning.
