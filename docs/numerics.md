@@ -1,0 +1,1 @@
+FP32 kernels use FMA; CPU reference accumulates in double. Absolute plus relative tolerance rejects NaN and infinity. FP16 tests must compare against quantized operands.
