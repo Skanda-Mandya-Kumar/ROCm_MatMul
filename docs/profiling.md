@@ -1,0 +1,1 @@
+Run `rocprofv3 --kernel-trace -- ./build/matmul 128 768 768`. Check `rocprofv3 --help` and available counters for your release. Compare dispatch durations, occupancy and memory counters where supported.
