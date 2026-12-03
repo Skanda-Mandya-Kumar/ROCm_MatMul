@@ -1,0 +1,1 @@
+GEMM performs 2MNK FLOPs. Ideal FP32 traffic is 4(MK+KN+MN) bytes. Actual traffic may be larger. Roofline is min(peak compute, bandwidth times intensity).
