@@ -1,0 +1,10 @@
+import argparse
+p=argparse.ArgumentParser()
+for name in ("m","n","k"): p.add_argument(name,type=int)
+p.add_argument("--peak",type=float,required=True,help="TFLOPS")
+p.add_argument("--bandwidth",type=float,required=True,help="GB/s")
+p.add_argument("--bytes",type=int,default=4)
+a=p.parse_args()
+if min(a.m,a.n,a.k,a.peak,a.bandwidth,a.bytes)<=0: p.error("positive values required")
+intensity=2*a.m*a.n*a.k/(a.bytes*(a.m*a.k+a.k*a.n+a.m*a.n))
+print(f"ideal intensity={intensity:.3f} FLOP/B; roof={min(a.peak,intensity*a.bandwidth/1000):.3f} TFLOPS")
