@@ -1,0 +1,2 @@
+# Prefill
+For S tokens and hidden width H, Q/K/V projections multiply [S,H] by [H,H] (or narrower K/V for grouped-query attention). FFN up/gate projections use [H,F], down projection [F,H]. Attention uses QK^T and probability-times-V per head. Causal masking and softmax are separate operations. Prefill builds the KV cache; decode reads it repeatedly. This repository benchmarks projection GEMMs, not a complete inference engine.
